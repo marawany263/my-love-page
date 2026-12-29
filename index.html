@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 | هديتنا</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="background-music" src="assets/music/song.mp3" loop preload="auto" autoplay muted></audio>
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="إيقاف الأغنية" title="تشغيل/إيقاف الأغنية">
+    🔊
+  </button>
+
+  <!-- 1. شاشة البحث والتمهيد -->
+  <section id="intro-screen" class="screen active intro-bg">
+    <div class="search-pill" id="start-intro" role="button" tabindex="0">
+      <span class="search-icon">🔍</span>
+      <span id="typed-query">أجمل حاجة دخلت بيها 2027</span>
+    </div>
+
+    <div class="reveal-wrap hidden" id="reveal-wrap">
+      <div class="orbit-ring">
+        <span class="spark">✦</span>
+        <span class="spark">♥</span>
+        <span class="spark">✦</span>
+      </div>
+      <h1 class="reveal-name" id="reveal-name">هيا ملك نن عيوني</h1>
+    </div>
+  </section>
+
+  <!-- 2. شاشة البداية (2027) -->
+  <section id="hero-screen" class="screen hero-bg">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <div class="year-badge">2027</div>
+      <h2 class="couple-names" id="couple-hero">مروان &amp; ملك</h2>
+      <p class="hero-sub">
+        كل سنة وإنتِ أحلى حاجة في حياتي، ويارب 2027 تكون كلها فرحة وإحنا سوا ❤️
+      </p>
+      <button type="button" class="btn-primary" id="enter-btn">دوسي هنا 🫶</button>
+    </div>
+  </section>
+
+  <!-- 3. المحتوى الرئيسي -->
+  <main id="main-screen" class="screen main-bg">
+    <div class="reading-progress" aria-hidden="true">
+      <span id="reading-progress-bar"></span>
+    </div>
+    <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+    <div class="container">
+      <!-- العداد -->
+      <section class="card">
+        <h3 class="section-title">بقالنا مع بعض 🙈</h3>
+        <div class="counter-grid" id="counter-grid">
+          <div class="time-box"><strong id="years">0</strong><span>السنوات</span></div>
+          <div class="time-box"><strong id="months">0</strong><span>الأشهر</span></div>
+          <div class="time-box"><strong id="days">0</strong><span>الأيام</span></div>
+          <div class="time-box"><strong id="hours">0</strong><span>الساعات</span></div>
+          <div class="time-box"><strong id="minutes">0</strong><span>الدقائق</span></div>
+          <div class="time-box"><strong id="seconds">0</strong><span>الثواني</span></div>
+        </div>
+      </section>
+
+      <!-- الوعود -->
+      <section class="card">
+        <h3 class="section-title">وعودي ليكي ❤️</h3>
+        <div class="stack" id="promises-list"></div>
+      </section>
+
+      <!-- دخول صفحة الرسائل الصغيرة -->
+      <section class="card">
+        <h3 class="section-title">رسائل صغيرة من قلبي ليكي</h3>
+        <p class="caption">مخبّيلك شوية رسائل من القلب، افتحيهم في صفحة لوحدهم 💌</p>
+        <button type="button" class="btn-primary full-btn" id="open-gifts-btn">
+          افتحي الرسائل 🎁
+        </button>
+      </section>
+
+      <!-- الرسالة الأخيرة -->
+      <section class="card final-card">
+        <h3 class="section-title">لأجمل واحدة في حياتي ❤️</h3>
+        <p id="final-letter"></p>
+        <div class="sign" id="final-sign">مروان ❤️ ملك</div>
+        <button type="button" class="btn-secondary" id="back-to-hero">رجوع</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- 4. صفحة الرسائل الصغيرة المستقلة -->
+  <section id="gifts-screen" class="screen main-bg">
+    <div class="hearts-layer" id="gifts-hearts-layer" aria-hidden="true"></div>
+    <div class="container">
+      <section class="card">
+        <h3 class="section-title">رسائل صغيرة من قلبي ليكي</h3>
+        <p class="caption" id="gifts-progress">تم فتح 0 من 3 رسائل</p>
+        <div class="stack" id="gifts-list"></div>
+        <button type="button" class="btn-secondary full-btn" id="back-to-main">
+          رجوع للمحتوى الرئيسي
+        </button>
+      </section>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
