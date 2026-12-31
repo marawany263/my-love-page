@@ -1,7 +1,7 @@
-const COUNTER_STORAGE_KEY = "lovePageCounterStartDate";
+const COUNTER_STORAGE_KEY = "lovePageCounterStartDate-v2";
 
 function getCounterStartDate() {
-  const initialOffset = (((4 * 24 + 5) * 60 + 4) * 60 + 35) * 1000;
+  const initialOffset = (((5 * 24 + 5) * 60 + 4) * 60 + 35) * 1000;
 
   try {
     const savedStartDate = localStorage.getItem(COUNTER_STORAGE_KEY);
