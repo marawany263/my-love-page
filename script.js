@@ -1,10 +1,11 @@
-const COUNTER_STORAGE_KEY = "lovePageCounterStartDate-v2";
+const COUNTER_STORAGE_KEY = "lovePageCounterStartDate-v3";
 
 function getCounterStartDate() {
   const initialOffset = (((5 * 24 + 5) * 60 + 4) * 60 + 35) * 1000;
 
   try {
     localStorage.removeItem("lovePageCounterStartDate");
+    localStorage.removeItem("lovePageCounterStartDate-v2");
     const savedStartDate = localStorage.getItem(COUNTER_STORAGE_KEY);
     if (savedStartDate && !Number.isNaN(new Date(savedStartDate).getTime())) {
       return savedStartDate;
@@ -337,6 +338,10 @@ function updateCounter() {
 
 updateCounter();
 setInterval(updateCounter, 1000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateCounter();
+});
+window.addEventListener("focus", updateCounter);
 
 /* ===== قلوب ولمعة خلفية الصفحتين ===== */
 (function initFloatingHearts() {
