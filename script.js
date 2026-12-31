@@ -4,6 +4,7 @@ function getCounterStartDate() {
   const initialOffset = (((5 * 24 + 5) * 60 + 4) * 60 + 35) * 1000;
 
   try {
+    localStorage.removeItem("lovePageCounterStartDate");
     const savedStartDate = localStorage.getItem(COUNTER_STORAGE_KEY);
     if (savedStartDate && !Number.isNaN(new Date(savedStartDate).getTime())) {
       return savedStartDate;
