@@ -1,7 +1,25 @@
+const COUNTER_STORAGE_KEY = "lovePageCounterStartDate";
+
+function getCounterStartDate() {
+  const initialOffset = (((4 * 24 + 5) * 60 + 4) * 60 + 35) * 1000;
+
+  try {
+    const savedStartDate = localStorage.getItem(COUNTER_STORAGE_KEY);
+    if (savedStartDate && !Number.isNaN(new Date(savedStartDate).getTime())) {
+      return savedStartDate;
+    }
+
+    const startDate = new Date(Date.now() - initialOffset).toISOString();
+    localStorage.setItem(COUNTER_STORAGE_KEY, startDate);
+    return startDate;
+  } catch (error) {
+    console.warn("تعذر حفظ وقت بداية العداد:", error);
+    return new Date(Date.now() - initialOffset).toISOString();
+  }
+}
+
 const CONFIG = {
-  startDate: new Date(
-    Date.now() - (((4 * 24 + 5) * 60 + 4) * 60 + 35) * 1000
-  ).toISOString(),
+  startDate: getCounterStartDate(),
   promises: [
     "أوعدك أفضل جنبك وأكون سندك في كل وقت.",
     "أوعدك أفضل أختارك كل يوم وأفضل أحاول أخلي أيامك أحلى.",
